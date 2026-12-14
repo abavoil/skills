@@ -22,8 +22,8 @@ Agent skills for OpenCode and Julia package maintenance. Each skill is a self-co
 - `julia-test-audit` — audit test-suite layout, coverage gaps, edge cases, and slow or flaky tests.
 - `julia-release-check` — read-only pre-release gate for versioning, changelog, CI, docs, and registration readiness.
 - `julia-architecture-audit` — read-only structural and refactor audit with ranked proposals.
-- `julia-performance` — optimize Julia speed, allocations, type stability, and TTFX with Kaimon tools.
-- `julia-pkg-debug` — debug Julia Pkg version-resolution conflicts.
+- `julia-performance` — optimize Julia speed, allocations, type stability, and memory layout with a Kaimon loop; routes deeper diagnostics to the audit skills.
+- `julia-pkg-debug` — debug reactive `Unsatisfiable requirements detected` Pkg conflicts with bottom-up conflict trees and resolution recipes.
 
 ## Use
 

@@ -13,6 +13,10 @@ Note on licensing: the project's GitHub repository ([modernjuliaworkflows/modern
 Topic URLs referenced by skills:
 
 - https://modernjuliaworkflows.org/
+- https://modernjuliaworkflows.org/writing/
+- https://modernjuliaworkflows.org/writing/#environments
+- https://modernjuliaworkflows.org/writing/#local-packages
+- https://modernjuliaworkflows.org/writing/#development-workflow
 - https://modernjuliaworkflows.org/testing/
 - https://modernjuliaworkflows.org/testing/#code-quality
 - https://modernjuliaworkflows.org/testing/#test-dependencies
@@ -23,9 +27,12 @@ Topic URLs referenced by skills:
 - https://modernjuliaworkflows.org/sharing/#github-actions
 - https://modernjuliaworkflows.org/sharing/#interoperability
 - https://modernjuliaworkflows.org/optimizing/
+- https://modernjuliaworkflows.org/optimizing/#principles
 - https://modernjuliaworkflows.org/optimizing/#measurements
+- https://modernjuliaworkflows.org/optimizing/#profiling
 - https://modernjuliaworkflows.org/optimizing/#type-stability
 - https://modernjuliaworkflows.org/optimizing/#memory-management
 - https://modernjuliaworkflows.org/optimizing/#compilation
+- https://modernjuliaworkflows.org/optimizing/#parallelism
 - https://modernjuliaworkflows.org/optimizing/#benchmark-suites
 - https://modernjuliaworkflows.org/optimizing/#efficient-types
