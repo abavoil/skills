@@ -71,9 +71,11 @@ If a Draft PR already exists, update its checklist in the PR body instead of cre
 Fresh-context `reviewer` subagent: model `deepseek/deepseek-flash` (default thinking), permissions `"edit": "deny"`, restricted to `<folder>`. Inspect `git -C <folder> diff main...HEAD`; ignore writer summaries. Check against the `#<N>` acceptance criteria:
 
 - Acceptance test-first commit exists and fails without the fix (unless pure docs).
-- Diff is focused (max ~200–300 lines) with no unrelated scope creep.
+- Diff stays within issue scope/non-goals (max ~200–300 lines); side discoveries open `Backlog` issues.
 - Zero edits to `.github/workflows/`, security config, dependency manifests, secrets, or changelogs.
 - Test assertions are genuine and `make check` passes independently.
+- Unresolved `needs-human` — including an unapproved attempt to supersede an existing ADR or relax a stated non-goal — returns the issue to `Backlog` and never merges.
+- User-facing or architectural changes update relevant docs/architecture notes or add an ADR only when crossing the project's ADR threshold; routine internal fixes need no ADR mention.
 
 Verdict: `OK`, `FAIL(<reason>)`, or `BLOCKED(<reason>)`.
 
@@ -81,6 +83,7 @@ Verdict: `OK`, `FAIL(<reason>)`, or `BLOCKED(<reason>)`.
 
 - Track retries as `attempt k/3` in an issue comment; increment `attempts` on each `FAIL`.
 - At `attempts >= 3`, comment escalation on `#<N>` and stop for human review.
+- On `BLOCKED(<reason>)` or any `needs-human` case: add/keep the `needs-human` gate per `write-issue`, comment `<reason>` on `#<N>`, move `In progress` → `Backlog`, keep `<folder>`/`<branch>` for inspection, and stop; never merge.
 - Otherwise comment `<reason>`, move `In progress` → `Todo`, keep `<folder>`, `<branch>`, and the Draft PR intact.
 
 ## Rebase, ready, and merge

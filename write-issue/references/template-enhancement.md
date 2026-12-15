@@ -24,12 +24,15 @@
 - [ ] <ac-edge-case, key edge cases or error-handling guarantees>
 - [ ] <ac-tests-docs, unit tests and docstring/example coverage added>
 
-## Verification & Scope (Agent-Ready Gates)
+## Verification (Agent-Ready Gates)
 - **File hints:** <file-paths, target src/, test/, and examples/ paths>
 - **Precedent files:** <precedent-paths, existing repo files implementing an analogous pattern>
 - **Baseline:** <current-baseline, current behavior or benchmark measurement on main>
 - **Runnable eval:** `<eval-command, exact test or @b benchmark command to verify completion>`
-- **Non-goals / Risks:** <out-of-scope, explicit boundaries, workflow exclusions, or API compatibility constraints>
+- **Risks:** <risks, API compatibility constraints, or other hazards>
+
+## Non-goals / out of scope
+- <out-of-scope, explicit boundaries or workflow exclusions>
 
 ## Context & Handoff Notes (Non-binding)
 - **Design hints / Alternatives considered:** <design-notes, high-level options or trade-offs discovered during filing; non-binding on solver>

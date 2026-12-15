@@ -25,10 +25,12 @@ Refactor / Performance / Tests / Data-Prep.
 - **Baseline:** <baseline-measurement, current test pass output, coverage, or @b timing/allocations>
 - **Target:** <target-measurement, exact invariant (e.g. "zero behavior change") or numeric threshold>
 
-## Verification & Scope (Agent-Ready Gates)
+## Verification (Agent-Ready Gates)
 - **File hints:** <file-paths, exact src/, test/, or examples/ files to touch>
 - **Runnable eval:** `<eval-command, exact test or @b benchmark command>`
-- **Out of scope:** <out-of-scope, e.g. "Keep changes inside the target module; add new API rather than changing existing signatures">
+
+## Non-goals / out of scope
+- <out-of-scope, e.g. "Keep changes inside the target module; add new API rather than changing existing signatures">
 
 ## Acceptance Criteria
 - [ ] <ac-1, primary deliverable verified by runnable eval>

@@ -8,6 +8,9 @@ Use `needs-human` when a human must decide before work starts. It is a decision 
 - irreversible / one-way change
 - cost or infrastructure commitment
 - genuinely ambiguous design or spec needing a human choice
+- superseding an existing durable decision/ADR or relaxing a stated non-goal when the current issue does not explicitly authorize that change
+
+**Authorization rule:** explicit authorization must pre-exist in the issue and name the ADR ID/non-goal and intended direction. An implementation plan written by the writer does not create authorization.
 
 **Placement:** insert the gate immediately after the `## Priority` block and before the type-specific sections. `## Acceptance Criteria` stays post-execution verification only; approval questions never belong there.
 
@@ -22,7 +25,7 @@ Use `needs-human` when a human must decide before work starts. It is a decision 
 ### Verified Facts
 | Field | Value |
 | :--- | :--- |
-| Gate trigger | <protected path/security, release policy, one-way change, cost, ambiguous design> |
+| Gate trigger | <protected path/security, release policy, one-way change, cost, ambiguous design, unapproved ADR/non-goal change> |
 | Exact scope | <files + concrete behavior delta, lines, jobs, APIs, new deps, actions> |
 | Base snapshot | <branch @ commit SHA> |
 | Reversibility & blast radius | <two-way vs one-way door; who/what is affected> |
