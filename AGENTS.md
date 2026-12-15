@@ -13,6 +13,6 @@ When writing or extending a skill:
 - Audits report findings and propose fixes; edit code only when the user explicitly asks for fixes. State a checkable completion criterion and the output artifact.
 - Link relevant [Modern Julia Workflows](https://modernjuliaworkflows.org/) pages as background reading; write independently and never copy their prose.
 - Update `.github/README.md` with `skill-name` — [one line description] under relevant category.
-- License contributions under CC BY-SA 4.0 (see `LICENSE`). Adapted third-party prose must be license-compatible and attributed in `NOTICE.md`.
+- License contributions under CC BY-SA 4.0 (see `LICENSE`). Adapted third-party prose must be license-compatible and attributed in `.github/NOTICE.md`.
 
 Before committing, verify `find . -name SKILL.md` lists every skill, frontmatter parses, no `.DS_Store` files are staged, and the commit leaves `git status` clean.
