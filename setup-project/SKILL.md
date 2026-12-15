@@ -12,6 +12,8 @@ Onboarding pass over one repository. Every fact, command, path, and seeded decis
 1. **Inspect repo truth.** Read the README, build/CI config, test and lint entry points, docs layout, `.github/` workflows, existing `AGENTS.md`/`CLAUDE.md`/`.opencode/skills/`, and any decision records or architecture notes. Note protected paths (CI, manifests, security config, secrets) and existing conventions you must preserve.
    - *Done when* every command and path you will cite is verified against a file, and existing agent docs/decisions are listed.
 
+   *Static project files:* for a Julia package skeleton, Documenter docs, or the agent workflow layer, use the public template repo layers/CLI in [`references/template-repo.md`](references/template-repo.md) when reachable; otherwise use the inline references. Adapt to verified repo facts and review overwrite/`git diff` decisions before keeping files.
+
 2. **Write or update `AGENTS.md`** using [`references/agents-md-template.md`](references/agents-md-template.md). Fill only verified project facts: purpose, commands, skills, architecture, hard boundaries, knowledge map, and rules. Keep it a map of pointers and boundaries rather than an essay.
    - *Done when* `AGENTS.md` is project-specific, target ≤ ~100 lines, names the global skills plus the project maintenance skill, and every pointer resolves.
 
@@ -35,7 +37,7 @@ Onboarding pass over one repository. Every fact, command, path, and seeded decis
    - *Done when* the new checks pass and cover ADR index/links, unique IDs, required sections/metadata, supersession consistency, and `enforced_by` path resolution. If no test suite exists, report the manual check instead.
 
 7. **Verify and report.** Check frontmatter, links, and paths resolve; run tests, linters, and docs/doctest checks the repo supports. Report changed files, verification commands/output, and manual settings still needed.
-   - *Done when* verification is green or failures are reported, and the handoff lists changed files plus pending manual settings.
+   - *Done when* verification is green or failures are reported, template-applied files were reviewed/adapted, placeholders are resolved, and the handoff lists changed files plus pending manual settings.
 
 ## Guardrails
 
