@@ -2,7 +2,7 @@
 
 ## License
 
-This repository is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The full legal text is in [`LICENSE`](LICENSE).
+This repository is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The full legal text is in [`LICENSE`](../LICENSE).
 
 ## Modern Julia Workflows
 

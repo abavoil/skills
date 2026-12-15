@@ -36,4 +36,4 @@ git submodule add https://github.com/abavoil/skills.git skills
 
 ## License
 
-Licensed under [CC BY-SA 4.0](LICENSE). See [NOTICE.md](NOTICE.md) for attribution, including reference links to Modern Julia Workflows.
+Licensed under [CC BY-SA 4.0](../LICENSE). See [NOTICE.md](NOTICE.md) for attribution, including reference links to Modern Julia Workflows.
