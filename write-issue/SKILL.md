@@ -1,6 +1,6 @@
 ---
 name: write-issue
-description: write-issue — create structured, agent-ready GitHub issues and triage Backlog issues with AI-RICE. Use when filing a new bug, enhancement, documentation, task, or question issue; triaging or re-scoring Backlog/Todo issues; checking agent-ready gates; splitting oversized (>300 line) or data-blocked issues; or promoting qualified issues to Todo via native issue statuses.
+description: write-issue — create structured, agent-ready GitHub issues and triage Backlog issues with AI-RICE. Use when filing a new bug, enhancement, documentation, task, or question issue; triaging or re-scoring Backlog/Todo issues; checking agent-ready gates; splitting oversized (>300 line) or data-blocked issues; adding a `needs-human` decision gate; or promoting qualified issues to Todo via native issue statuses.
 ---
 
 # Write & Triage GitHub Issues (`write-issue`)
@@ -19,6 +19,7 @@ Turn raw reports and `Backlog` issues into context-rich, scoped, verifiable GitH
 - **GitHub Issues are the source of truth.** Never commit `TODO.md`, `plan.md`, or `tasks.md`.
 - **Read-only codebase inspection.** Inspect files on `main` for evidence; never edit implementation code or open PRs.
 - **No duplicate issues.** Search open issues before creating one.
+- **Human decisions are gates, not acceptance checks.** When a human must decide, add the `needs-human` label and place the gate immediately after `## Priority` using [`references/needs-human-gate.md`](references/needs-human-gate.md); keep approval questions out of `## Acceptance Criteria`. Unanswered stays blocked and in `Backlog` until answered.
 - **Native issue status is the only workflow state.** Read and set it via `gh api`; never mirror workflow state in labels—strip any workflow label that disagrees with native status. Reuse existing repo labels (e.g. `needs-human`); never create or invent a repo-specific label. Classification labels (`bug`, `enhancement`, `documentation`, `question`, `help wanted`) are orthogonal; verify with `gh label list` and omit `--label` when none apply.
 - **No `--type` at creation.** Templates classify with labels; `gh issue create --type <bad>` creates the issue before failing. Check enabled types with `gh api repos/OWNER/REPO/issue-types --jq '.[].name'` (`--json issueType` only shows types already in use); add later via `gh issue edit <N> --type <name>` only if a human wants it.
 - **Evidence or cap.** Cite concrete repo paths, tests, or issues for every factor score; any factor lacking cited evidence caps Technical Confidence at `0.5`.
@@ -93,8 +94,8 @@ Set `R=$(gh repo view --json nameWithOwner -q .nameWithOwner)` for the `gh api` 
 ### Capture (File an Issue)
 1. **Duplicate check:** `gh issue list --state open --limit 50 --search "<distinctive quoted phrase>"` (terms are ANDed). Confirm no open issue already covers it.
 2. **Fill the template:** Pick the type and label from the routing table; replace every `<tag, description>` placeholder completely—never leave raw `<...>` tags. Keep verified facts separate from non-binding hypotheses. Compute rough (or verified) Priority from the rubric; use title `[P?] <summary>` (or `[P<value>] <summary>` when all gates are verified on `main`).
-3. **File into `Backlog`:** `gh issue create` with `--title`, `--label` (omit if none applies), and `--body-file -`. New issues land in native `Backlog` automatically.
-- **Done when:** the issue exists with a complete template body, replaced disclaimer, correct label or none, and an allowed title prefix; no duplicate existed.
+3. **File into `Backlog`:** `gh issue create` with `--title`, `--label` (omit if none applies), and `--body-file -`. New issues land in native `Backlog` automatically. When a human decision is required, add the `needs-human` gate after `## Priority` and `--label needs-human` (repeat `--label` for classification and `needs-human`).
+- **Done when:** the issue exists with a complete template body, replaced disclaimer, correct label or none, any required `needs-human` gate/label, and an allowed title prefix; no duplicate existed.
 
 ```bash
 gh issue create --title "[P?] <summary>" --label "<default-label>" --body-file - <<'EOF'
@@ -108,6 +109,7 @@ EOF
 3. **Handle gate failures before scoring:**
    - **`Data Readiness = 0`:** Create a `Task` (`data-prep`) `Backlog` issue (`[P?]`), link `Blocked by #<prep>` on the parent, and leave the parent in `Backlog`.
    - **`Effort >= 4`:** Propose or create `≤300`-line `Effort <= 3` child issues with the Task template, link them to the parent, and triage the children instead.
+   - **Human decision needed:** add the `needs-human` label and gate after `## Priority` per [`references/needs-human-gate.md`](references/needs-human-gate.md); leave the issue in `Backlog` until answered.
 4. **Score & comment:** Post the structured AI-RICE comment on every candidate:
 ```markdown
 ### AI-RICE Score: P<value>
@@ -134,7 +136,7 @@ gh issue edit <N> --remove-label backlog --remove-label todo --remove-label in-p
 ```bash
 gh api --method PATCH repos/$R/issues/<N> -f status="Backlog"
 ```
-- **Done when:** every candidate has a score comment, a title/body `## Priority` block in sync, native status matching its gate result, no disagreeing workflow labels, and the challenge table flags all borderline items.
+- **Done when:** every candidate has a score comment, a title/body `## Priority` block in sync, native status matching its gate result (needs-human stays `Backlog` until answered), no disagreeing workflow labels, and the challenge table flags all borderline items.
 
 ## GitHub Status API
 

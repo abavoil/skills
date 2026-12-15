@@ -7,7 +7,7 @@ Agent skills for OpenCode and Julia package maintenance. Each skill is a self-co
 ### General / OpenCode
 
 - `kaimon` — Julia REPL sessions through the Kaimon MCP server: setup, evaluation, background jobs, cancellation, cleanup.
-- `write-issue` — create and triage agent-ready GitHub issues with AI-RICE priority blocks.
+- `write-issue` — create and triage agent-ready GitHub issues with AI-RICE priority blocks and `needs-human` decision gates.
 - `worktree-orchestrator` — execute parallel GitHub issues in worktrees through verified, CI-gated squash-merges.
 
 ### Julia maintenance
