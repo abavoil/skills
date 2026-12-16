@@ -27,7 +27,7 @@ Onboarding pass over one repository. Every fact, command, path, and seeded decis
    - Delegate generic audit rules to the global skills instead of copying them.
    - *Done when* the skill frontmatter validates, every referenced command/path exists, and it points to the global skills available in this environment.
 
-5. **Align issue workflow policy (only if the project uses issues/automation).**
+5. **Align issue workflow policy (only if the project uses agent-led issue automation or opts in).**
    - Ensure issue templates carry a `Non-goals / out of scope` section separate from acceptance criteria.
    - In project docs, state: non-`needs-human` issues auto-merge after green CI + reviewer `OK`; humans are needed only at `needs-human`; superseding an ADR or relaxing a stated non-goal requires `needs-human` unless the issue explicitly pre-authorizes the ADR ID/non-goal and direction.
    - Note that branch protection is a manual repo setting; do not assume you configured it.
@@ -37,13 +37,13 @@ Onboarding pass over one repository. Every fact, command, path, and seeded decis
    - *Done when* the new checks pass and cover ADR index/links, unique IDs, required sections/metadata, supersession consistency, and `enforced_by` path resolution. If no test suite exists, report the manual check instead.
 
 7. **Verify and report.** Check frontmatter, links, and paths resolve; run tests, linters, and docs/doctest checks the repo supports. Report changed files, verification commands/output, and manual settings still needed.
-   - *Done when* verification is green or failures are reported, template-applied files were reviewed/adapted, placeholders are resolved, and the handoff lists changed files plus pending manual settings.
+   - *Done when* verification is green or failures are reported, template-applied files were reviewed/adapted, template placeholders are removed (any remaining unverified-fact placeholders are listed under unresolved uncertainty), and the handoff lists changed files plus pending manual settings.
 
 ## Guardrails
 
 - **Repo facts only:** cite verified commands/paths; leave a placeholder or ask rather than guessing.
 - **Preserve existing work:** merge with existing agent docs and ADRs; supersede decisions, never rewrite history.
-- **Scope:** write only project documentation, templates, maintenance skill, and checks; do not edit source code, add dependencies, or modify protected paths.
+- **Scope:** write only project documentation, issue templates, maintenance skill, and fitness tests/checks; do not edit production source code, add dependencies, or modify protected paths (CI workflows, manifests, security config).
 - **No status files:** planning and status live in Issues; never add `TODO.md`, `plan.md`, or `tasks.md`.
 - **Manual settings to call out:** branch protection, auto-merge, labels, native issue statuses, and any CI secret/permission change you cannot apply.
 - **Handoff format:** changed files list, verification commands and results, pending manual settings (or explicit "none"), and any unresolved uncertainty.
